@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "biomni-nnunet"
+version = "1.7.1"
+description = "nnU-Net v1 vendored and re-pinned for the uv-managed Biomni environment"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = { text = "Apache-2.0" }
+authors = [{ name = "MIC-DKFZ" }]
+dependencies = [
+    # Upstream nnU-Net 1.7.1 install_requires, re-pinned for NumPy 2 / modern
+    # torch. `medpy` is unmaintained but medpy 0.5.2 publishes wheels that
+    # import cleanly on NumPy 2.1, and the inference path reaches it through
+    # nnunet.evaluation.evaluator -> nnunet.evaluation.metrics.
+    "torch>1.10.0",
+    "tqdm",
+    "dicom2nifti",
+    "scikit-image>=0.14",
+    "medpy>=0.5.0",
+    "scipy",
+    "batchgenerators>=0.25",
+    "numpy>=1.24",
+    "scikit-learn",
+    "SimpleITK",
+    "pandas",
+    "requests",
+    "nibabel",
+    "tifffile",
+    "matplotlib",
+    "graphviz",
+]
+
+[project.optional-dependencies]
+# Optional: the dataset-conversion helpers for the KiTS / VerSe / BraTS tasks.
+# They are not part of the inference path Biomni uses.
+conversion = ["medpy>=0.5.0"]
+
+[project.urls]
+Upstream = "https://github.com/MIC-DKFZ/nnUNet"
+Upstream-PyPI = "https://pypi.org/project/nnunet/"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["nnunet*"]
+
+[tool.setuptools.package-data]
+nnunet = ["**/*.json", "**/*.yaml", "**/*.txt"]
+
+[tool.uv]
+package = true
